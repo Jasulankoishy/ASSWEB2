@@ -79,5 +79,14 @@
     "id": "25c7b864-33ee-4cd3-9255-d2b6129432e1",
     "createdAt": "2026-12-16T10:20:45.106Z",
     "updatedAt": "2026-12-16T10:20:49.936Z"
+  },
+  {
+    "id": "b0d555ec-4aa1-40a6-a5a1-f1b96875ce76",
+    "title": "Express Programming",
+    "instructor": "Alan",
+    "level": "beginner",
+    "credits": 5,
+    "createdAt": "2026-12-25T18:57:03.002Z",
+    "updatedAt": "2026-12-25T18:57:03.002Z"
   }
 ]
