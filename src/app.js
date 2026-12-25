@@ -1,8 +1,15 @@
 const express = require('express');
 const coursesRouter = require('./routes/courses.routes');
 
+const requestId = require('./middleware/requestId');
+const logger = require('./middleware/logger');
+const notFound = require('./middleware/notFound');
+const errorHandler = require('./middleware/errorHandler');
+
 const app = express();
 
+app.use(requestId);
+app.use(logger);
 app.use(express.json());
 
 app.get('/', (req, res) => {
@@ -24,5 +31,8 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/courses', coursesRouter);
+
+app.use(notFound);
+app.use(errorHandler);
 
 module.exports = app;
