@@ -111,7 +111,40 @@ async function remove(id) {
 
     return true;
 }
+function validate(data, partial = false) {
+    const errors = [];
 
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        return ['Request body must be an object'];
+    }
+
+    if (!partial || Object.hasOwn(data, 'title')) {
+        if (typeof data.title !== 'string' || !data.title.trim()) {
+            errors.push('title is required and must be a non-empty string');
+        }
+    }
+
+    if (!partial || Object.hasOwn(data, 'level')) {
+        if (!['beginner', 'intermediate', 'advanced'].includes(data.level)) {
+            errors.push('level must be beginner, intermediate or advanced');
+        }
+    }
+
+    if (Object.hasOwn(data, 'instructor')) {
+        if (typeof data.instructor !== 'string') {
+            errors.push('instructor must be a string');
+        }
+    }
+
+    if (Object.hasOwn(data, 'credits')) {
+        if (!Number.isInteger(data.credits) ||
+            data.credits < 1 || data.credits > 10) {
+            errors.push('credits must be an integer from 1 to 10');
+        }
+    }
+
+    return errors;
+}
 module.exports = {
     readAll,
     writeAll,
@@ -119,5 +152,6 @@ module.exports = {
     findById,
     create,
     update,
-    remove
+    remove,
+    validate
 };

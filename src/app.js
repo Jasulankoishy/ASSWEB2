@@ -31,6 +31,16 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/courses', coursesRouter);
+app.all('/', (req, res) => {
+    res.setHeader('Allow', 'GET, HEAD');
+
+    res.status(405).json({
+        error: {
+            status: 405,
+            message: 'Method not allowed'
+        }
+    });
+});
 
 app.use(notFound);
 app.use(errorHandler);
