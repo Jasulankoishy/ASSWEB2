@@ -28,5 +28,5 @@ router.route('/:id')
     .patch(validate, controller.updateCourse)
     .delete(controller.deleteCourse)
     .all(methodNotAllowed('GET, HEAD, PUT, PATCH, DELETE'));
-
+router.use('/', require('./lessons.routes'));   
 module.exports = router;

@@ -1,3 +1,4 @@
+const lessons = require('../models/lessons.model');
 const model = require('../models/courses.model');
 
 async function getCourses(req, res) {
@@ -15,6 +16,8 @@ async function getCourse(req, res) {
     if (!course) {
         return notFound(res);
     }
+
+    course.lessons = await lessons.findAll(course.id);
 
     res.status(200).json({ data: course });
 }
