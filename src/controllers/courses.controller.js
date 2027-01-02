@@ -1,3 +1,4 @@
+const openLibrary = require('../services/openLibrary.service');
 const lessons = require('../models/lessons.model');
 const model = require('../models/courses.model');
 
@@ -71,12 +72,37 @@ function notFound(res) {
         }
     });
 }
+async function getReading(req, res) {
+    const course = await model.findById(req.params.id);
 
+    if (!course) {
+        return notFound(res);
+    }
+
+    try {
+        const data = await openLibrary.getReading(course.title);
+
+        res.status(200).json({ data });
+
+    } catch (error) {
+        if (![404, 502, 504].includes(error.status)) {
+            throw error;
+        }
+
+        res.status(error.status).json({
+            error: {
+                status: error.status,
+                message: error.message
+            }
+        });
+    }
+}
 module.exports = {
     getCourses,
     getCourse,
     createCourse,
     replaceCourse,
     updateCourse,
-    deleteCourse
+    deleteCourse,
+    getReading
 };

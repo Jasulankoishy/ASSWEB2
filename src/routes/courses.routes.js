@@ -29,4 +29,7 @@ router.route('/:id')
     .delete(controller.deleteCourse)
     .all(methodNotAllowed('GET, HEAD, PUT, PATCH, DELETE'));
 router.use('/', require('./lessons.routes'));   
+router.route('/:id/reading')
+    .get(controller.getReading)
+    .all(methodNotAllowed('GET, HEAD'));
 module.exports = router;
